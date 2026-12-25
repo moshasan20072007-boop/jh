@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قلبي ليك</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+body{margin:0;background:#1c0610;color:#ffe9ec;font-family:'Aref Ruqaa',serif;text-align:center;min-height:100vh}
+#lock,#love{padding:24px}
+#lock{padding-top:18vh}
+input,button{font:inherit;font-size:1.2rem;padding:10px 16px;border-radius:8px;border:2px solid #e0163c;margin:4px}
+input{background:#fff;color:#1c0610;width:12rem;text-align:center}
+button{background:#e0163c;color:#fff}
+[hidden]{display:none}
+.heart{position:relative;max-width:420px;margin:auto}
+svg{width:100%;display:block}
+path{fill:none;stroke:#ff2d55;stroke-width:.25;stroke-dasharray:100;stroke-dashoffset:100;animation:draw 5s ease-in-out infinite}
+@keyframes draw{60%,85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@media(prefers-reduced-motion:reduce){path{animation:none;stroke-dashoffset:0}}
+#msg{position:absolute;inset:22% 18% 30%;display:flex;align-items:center;justify-content:center;font-size:clamp(1.3rem,6vw,2rem);white-space:pre-line}
+#env{display:block;position:relative;width:200px;height:130px;margin:20px auto 8px;padding:0;background:#f7c9d0;overflow:hidden}
+#env::before{content:"";position:absolute;inset:0 0 40%;background:#e98a9a;clip-path:polygon(0 0,100% 0,50% 100%)}
+#env span{position:absolute;top:58px;left:0;right:0;color:#e0163c;font-size:2rem}
+#letter{max-width:380px;margin:auto;padding:24px;background:#fff6ee;color:#3a0a16;border-radius:8px;font-size:1.3rem;line-height:2;white-space:pre-line}
+</style>
+</head>
+<body>
+<form id="lock">
+  <div style="font-size:7rem;line-height:1.2;color:#ff2d55">𝒥ℋ</div>
+  <h2>اكتب كلمة السر</h2>
+  <input id="pw" type="password" aria-label="كلمة السر" autocomplete="off">
+  <button>افتح</button>
+  <p id="err" role="alert"></p>
+</form>
+<main id="love" hidden>
+  <div class="heart"><svg viewBox="-20 -19 40 38" id="h" aria-hidden="true"></svg><div id="msg"></div></div>
+  <button id="env" type="button" aria-label="افتح الظرف"><span>♥</span></button>
+  <p dir="ltr">Press</p>
+</main>
+<section id="page" hidden style="padding:24px">
+  <div id="letter" lang="en" dir="ltr">To Janjonty, I don't know how to talk much about these things , but I'm sorry for any day I made you sad, ya Asela, I will still remember it, see how you will forget me, but despite all this, I will always love you very much</div>
+  <button id="back" type="button">ارجع للقلب</button>
+</section>
+<script>
+// عدّل هنا
+const PASSWORD="286";
+const MESSAGE="Janjonty";
+
+let base="";
+for(let i=0;i<=100;i++){
+  const t=i/100*Math.PI*2;
+  const x=16*Math.sin(t)**3;
+  const y=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
+  base+=(i?"L":"M")+x.toFixed(2)+" "+y.toFixed(2);
+}
+const svg=document.getElementById("h");
+[1.15,1.08,1.01,.94].forEach((s,i)=>{
+  const p=document.createElementNS("http://www.w3.org/2000/svg","path");
+  p.setAttribute("d",base);p.setAttribute("pathLength","100");
+  p.setAttribute("transform",`scale(${s})`);
+  p.style.animationDelay=i*.3+"s";
+  svg.appendChild(p);
+});
+document.getElementById("msg").textContent=MESSAGE;
+const show=open=>{
+  document.getElementById("page").hidden=!open;
+  document.getElementById("love").hidden=open;
+  scrollTo(0,0);
+};
+document.getElementById("env").onclick=()=>show(true);
+document.getElementById("back").onclick=()=>show(false);
+document.getElementById("lock").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(document.getElementById("pw").value===PASSWORD){
+    document.getElementById("lock").hidden=true;
+    document.getElementById("love").hidden=false;
+  }else document.getElementById("err").textContent="كلمة السر غلط، جرب تاني";
+});
+</script>
+</body>
+</html>
